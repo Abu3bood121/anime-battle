@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="author" content="Abu3bood">
+  <meta name="theme-color" content="#0a0614">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Anime Battle">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>Anime Battle: قوة الأساطير</title>
+  <meta name="claude:search" content="A 2.5D anime fighting game with eight elemental fighters, energy beams, beam clashes, transformations and cinematic ultimate attacks. Players fight in story, versus CPU, two-player, tournament, survival and training modes across eight animated arenas. Arabic and English, with keyboard, gamepad and touch controls; similar to classic arcade and anime brawlers.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="toast"></div>
+  <div id="rotate"><div class="phone"></div><span>أدر جهازك أفقياً</span></div>
+
+  <!-- Engine (bundled locally, works offline) -->
+  <script src="js/lib/phaser.min.js"></script>
+  <!-- Core -->
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/stages.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/projectiles.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+  <!-- Scenes -->
+  <script src="js/scenes/boot.js"></script>
+  <script src="js/scenes/intro.js"></script>
+  <script src="js/scenes/menu.js"></script>
+  <script src="js/scenes/select.js"></script>
+  <script src="js/scenes/fight.js"></script>
+  <script src="js/scenes/hud.js"></script>
+  <script src="js/scenes/result.js"></script>
+  <script src="js/scenes/story.js"></script>
+  <script src="js/scenes/tournament.js"></script>
+  <script src="js/scenes/settings.js"></script>
+  <script src="js/scenes/progress.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Anime Battle — تصدير الأصول الأصلية</title>
+<style>
+ body{background:#0a0614;color:#eee;font-family:Tahoma,Arial,sans-serif;margin:20px}
+ button{font-size:16px;padding:10px 18px;margin:6px;background:#2a1840;color:#fff;border:2px solid #ffb02a;border-radius:8px;cursor:pointer}
+ #out a{display:inline-block;margin:4px 8px;color:#9affd0} #game{width:640px;height:360px;border:1px solid #444;margin-top:10px}
+</style>
+</head>
+<body>
+<h2>تصدير الرسومات والأصوات الأصلية للعبة</h2>
+<p>كل رسومات وأصوات اللعبة مولّدة بالكود. هذه الأداة تحفظها كملفات PNG و WAV يمكنك استخدامها خارج اللعبة.</p>
+<button id="img">تصدير الصور</button><button id="snd">تصدير الأصوات</button>
+<div id="status"></div><div id="out"></div>
+<div id="game"></div>
+<script src="../js/lib/phaser.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/audio.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/effects.js"></script>
+<script src="../js/stages.js"></script>
+<script src="export.js"></script>
+</body>
+</html>
