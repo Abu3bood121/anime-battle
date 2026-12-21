@@ -19,8 +19,19 @@
 <body>
   <div id="game"></div>
   <div id="toast"></div>
+  <div id="maint" hidden>
+    <div class="m-glow"></div>
+    <h1>ANIME BATTLE</h1>
+    <h2>قوة الأساطير</h2>
+    <div class="m-gear"></div>
+    <p id="maint-ar" dir="rtl"></p>
+    <p id="maint-en" class="en"></p>
+    <div class="m-credit" dir="rtl">تطوير: Abu3bood</div>
+  </div>
   <div id="rotate"><div class="phone"></div><span>أدر جهازك أفقياً</span></div>
 
+  <!-- Maintenance switch (edit maintenance.js) -->
+  <script src="maintenance.js"></script>
   <!-- Engine (bundled locally, works offline) -->
   <script src="js/lib/phaser.min.js"></script>
   <!-- Core -->

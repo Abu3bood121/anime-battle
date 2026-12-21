@@ -45,6 +45,14 @@
   }
 
   window.addEventListener('load', function () {
+    if (window.AB_MAINTENANCE && !params.has('dev')) {
+      var m = document.getElementById('maint'), msg = window.AB_MAINTENANCE_MSG || {};
+      document.getElementById('maint-ar').textContent = msg.ar || 'اللعبة تحت الصيانة، نعود قريباً';
+      document.getElementById('maint-en').textContent = msg.en || 'Under maintenance, back soon';
+      m.hidden = false;
+      var rot = document.getElementById('rotate'); if (rot) rot.remove();
+      return;
+    }
     AB.game = new Phaser.Game(config);
     var rot = document.getElementById('rotate');
     if (rot) rot.querySelector('span').textContent = AB.t('rotate');

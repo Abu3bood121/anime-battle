@@ -33,3 +33,32 @@ html, body {
 }
 @keyframes rot { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 @media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
+
+/* ---------- maintenance page ---------- */
+#maint {
+  position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px; color: #fff; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #3a1448 0%, #12061e 55%, #05020a 100%);
+}
+#maint[hidden] { display: none; }
+#maint .m-glow {
+  position: absolute; width: 140vmax; height: 140vmax; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, rgba(255,140,40,.10) 0 6deg, transparent 6deg 20deg);
+  animation: mspin 50s linear infinite; pointer-events: none;
+}
+#maint h1 {
+  position: relative; margin: 0; font: italic 900 clamp(40px, 9vw, 96px) Impact, "Arial Black", sans-serif; letter-spacing: 1px;
+  color: #fff; -webkit-text-stroke: 3px #1a0a2a; text-shadow: 5px 6px 0 #ff5a10;
+}
+#maint h2 { position: relative; margin: 6px 0 26px; font-size: clamp(26px, 5vw, 48px); color: #ffd23a; text-shadow: 0 0 18px #ff7a2a; }
+#maint .m-gear {
+  position: relative; width: 70px; height: 70px; border-radius: 50%; margin-bottom: 22px;
+  border: 10px dashed #ffd23a; box-shadow: 0 0 24px rgba(255,170,40,.6); animation: mspin 4s linear infinite;
+}
+#maint p { position: relative; margin: 6px 0; max-width: 680px; font-size: clamp(18px, 3.2vw, 26px); line-height: 1.6; }
+#maint p.en { direction: ltr; font-size: clamp(14px, 2.4vw, 18px); color: #c8b0ff; }
+#maint .m-credit { position: relative; margin-top: 28px; color: #ffd23a; font-weight: bold; text-shadow: 0 0 8px #ff7a2a; }
+@keyframes mspin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+#maint .m-gear { animation-name: mgear; }
+@keyframes mgear { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #maint * { animation: none !important; } }
