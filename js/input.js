@@ -133,17 +133,23 @@
     this.base = scene.add.circle(150, 590, 82, 0xffffff, 0.08).setStrokeStyle(3, 0xffffff, 0.35).setDepth(d).setScrollFactor(0);
     this.knob = scene.add.circle(150, 590, 36, 0xffffff, 0.3).setDepth(d + 1).setScrollFactor(0);
     var self = this;
+    var ar = AB.lang() === 'ar';
+    // [action, x, y, radius, symbol, color, Arabic name, English name]
     var defs = [
-      ['punch', 1050, 610, 46, 'P', 0xff6a5a], ['kick', 1160, 560, 46, 'K', 0x5ab0ff], ['special', 1215, 660, 40, 'SP', 0xffd23a],
-      ['up', 1100, 690, 34, '▲', 0xffffff], ['block', 945, 660, 38, 'B', 0x9affd0], ['dash', 960, 560, 34, 'D', 0xffffff],
-      ['charge', 1040, 505, 32, 'CH', 0x66e0ff], ['transform', 1215, 460, 32, 'TR', 0xffb0ff], ['ultimate', 1140, 455, 36, 'ULT', 0xff5ef0]
+      ['punch', 1050, 610, 50, 'P', 0xff6a5a, 'لكمة', 'Punch'], ['kick', 1162, 556, 50, 'K', 0x5ab0ff, 'ركلة', 'Kick'], ['special', 1218, 664, 42, 'SP', 0xffd23a, 'خاص', 'Special'],
+      ['up', 1102, 692, 36, '▲', 0xffffff, 'قفز', 'Jump'], ['block', 942, 662, 42, 'B', 0x9affd0, 'صد', 'Block'], ['dash', 954, 554, 38, 'D', 0xffffff, 'اندفاع', 'Dash'],
+      ['charge', 1040, 494, 37, 'CH', 0x66e0ff, 'شحن', 'Charge'], ['transform', 1218, 438, 37, 'TR', 0xffb0ff, 'تحوّل', 'Transform'], ['ultimate', 1132, 432, 40, 'ULT', 0xff5ef0, 'نهائية', 'Ultimate']
     ];
     defs.forEach(function (b) {
-      var c = scene.add.circle(b[1], b[2], b[3], b[5], 0.22).setStrokeStyle(3, b[5], 0.7).setDepth(d).setScrollFactor(0);
-      var t = scene.add.text(b[1], b[2], b[4], { fontFamily: AB.FONT, fontSize: (b[3] > 40 ? 26 : 18) + 'px', color: '#fff', fontStyle: 'bold' }).setOrigin(0.5).setDepth(d + 1).setScrollFactor(0);
-      self.buttons.push({ a: b[0], x: b[1], y: b[2], r: b[3] + 8, c: c, t: t, ids: {} });
+      var c = scene.add.circle(b[1], b[2], b[3], b[5], 0.25).setStrokeStyle(3, b[5], 0.8).setDepth(d).setScrollFactor(0);
+      var name = ar ? b[6] : b[7];
+      var fs = Math.round(b[3] * (name.length > 6 ? 0.36 : name.length > 4 ? 0.42 : 0.5));
+      var t = scene.add.text(b[1], b[2] - b[3] * 0.16, name, { fontFamily: AB.FONT, fontSize: fs + 'px', color: '#fff', fontStyle: 'bold', stroke: '#000', strokeThickness: 3, rtl: ar }).setOrigin(0.5).setDepth(d + 1).setScrollFactor(0);
+      var sym = scene.add.text(b[1], b[2] + b[3] * 0.4, b[4], { fontFamily: AB.FONT, fontSize: Math.round(b[3] * 0.3) + 'px', color: '#ffffff', stroke: '#000', strokeThickness: 2 }).setOrigin(0.5).setDepth(d + 1).setScrollFactor(0).setAlpha(0.85);
+      self.buttons.push({ a: b[0], x: b[1], y: b[2], r: b[3] + 8, c: c, t: t, sym: sym, ids: {} });
     });
-    this.pause = scene.add.text(640, 124, '❚❚', { fontFamily: AB.FONT, fontSize: '30px', color: '#fff' }).setOrigin(0.5).setDepth(d + 1).setScrollFactor(0);
+    this.stickLbl = scene.add.text(150, 590, ar ? 'تحريك' : 'Move', { fontFamily: AB.FONT, fontSize: '18px', color: '#fff', fontStyle: 'bold', stroke: '#000', strokeThickness: 3, rtl: ar }).setOrigin(0.5).setDepth(d + 2).setScrollFactor(0);
+    this.pause = scene.add.text(640, 124, '❚❚ ' + (ar ? 'إيقاف' : 'Pause'), { fontFamily: AB.FONT, fontSize: '22px', color: '#fff', stroke: '#000', strokeThickness: 3, rtl: ar }).setOrigin(0.5).setDepth(d + 1).setScrollFactor(0);
     var pz = scene.add.zone(640, 124, 110, 70).setInteractive().setDepth(d + 2);
     pz.on('pointerdown', function () { if (scene.fight && scene.fight.togglePause) scene.fight.togglePause(); });
     this.pauseZone = pz;
@@ -164,10 +170,11 @@
       if (L > m) { dx = dx / L * m; dy = dy / L * m; }
       this.stick.x = dx; this.stick.y = dy;
       this.knob.setPosition(this.stick.ox + dx, this.stick.oy + dy);
+      this.stickLbl.setPosition(this.knob.x, this.knob.y);
     } else if (this.pointers[p.id]) { this.pointers[p.id].x = p.x; this.pointers[p.id].y = p.y; }
   };
   TouchControls.prototype.onUp = function (p) {
-    if (p.id === this.stick.id) { this.stick.id = null; this.stick.x = this.stick.y = 0; this.knob.setPosition(this.base.x, this.base.y); }
+    if (p.id === this.stick.id) { this.stick.id = null; this.stick.x = this.stick.y = 0; this.knob.setPosition(this.base.x, this.base.y); this.stickLbl.setPosition(this.base.x, this.base.y); }
     delete this.pointers[p.id];
   };
   TouchControls.prototype.read = function (out) {
@@ -185,7 +192,7 @@
   };
   TouchControls.prototype.setVisible = function (v) {
     this.base.setVisible(v); this.knob.setVisible(v); this.pause.setVisible(v);
-    this.buttons.forEach(function (b) { b.c.setVisible(v); b.t.setVisible(v); });
+    this.buttons.forEach(function (b) { b.c.setVisible(v); b.t.setVisible(v); b.sym.setVisible(v); }); this.stickLbl.setVisible(v);
   };
   AB.TouchControls = TouchControls;
 })(window.AB);
