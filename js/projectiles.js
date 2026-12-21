@@ -259,6 +259,15 @@
         g.fillStyle(c.color, 0.45 * fade); g.fillRect(x - w, FL - 760, w * 2, 760);
         g.fillStyle(0xffffff, 0.9 * fade); g.fillRect(x - w * 0.35, FL - 760, w * 0.7, 760);
         break;
+      case 'water':
+        g.fillStyle(c.dark, 0.55 * fade); g.fillEllipse(x, FL, w * 2.8, 26);
+        g.fillStyle(c.color, 0.75 * fade); g.fillRect(x - w * 0.55, FL - h, w * 1.1, h);
+        g.fillStyle(c.light, 0.9 * fade); g.fillRect(x - w * 0.18, FL - h, w * 0.36, h);
+        g.fillStyle(c.color, 0.8 * fade);
+        for (k = 0; k < 6; k++) { var ang = k / 6 * Math.PI + t * 4; g.fillCircle(x + Math.cos(ang) * w * 1.1, FL - h + Math.sin(ang) * 18 - 10, 9); }
+        g.fillStyle(c.light, 0.8 * fade);
+        for (k = 0; k < 5; k++) g.fillCircle(x + Math.sin(t * 11 + k * 2) * w * 0.8, FL - ((t * 500 + k * 70) % h), 5);
+        break;
       case 'cosmic':
         g.fillStyle(c.color, 0.5 * fade); g.fillRect(x - w * 0.8, FL - 760, w * 1.6, 760);
         g.fillStyle(0xffffff, 0.8 * fade); g.fillRect(x - w * 0.25, FL - 760, w * 0.5, 760);

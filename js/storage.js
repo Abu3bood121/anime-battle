@@ -52,6 +52,7 @@
         var raw = localStorage.getItem(KEY);
         if (raw) d = merge(d, JSON.parse(raw));
       } catch (e) { console.warn('save load failed', e); }
+      if (d.unlockedChars.indexOf('rahaf') < 0) d.unlockedChars.push('rahaf');
       this.data = d;
       return d;
     },

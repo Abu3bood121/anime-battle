@@ -82,7 +82,7 @@ python3 -m http.server 8000
 
 ## المحتوى
 
-**8 شخصيات:** أحمد (النار)، عبدالله (البرق)، يوسف (الظلام)، محمد (الجليد)، علي (التنين)، سلطان (الرياح)، زينب (الضوء)، هيثم (الطاقة الإيجابية).
+**9 شخصيات:** أحمد (النار)، عبدالله (البرق)، يوسف (الظلام)، محمد (الجليد)، علي (التنين)، سلطان (الرياح)، زينب (الضوء)، هيثم (الطاقة الإيجابية)، رهف (الماء).
 لكل شخصية: تصميم وشعر وملابس خاصة، و4 إحصاءات، و5 ضربات خاصة، وضربة نهائية سينمائية، وتحوّلان أسطوريان، و3 أزياء.
 
 **أنواع الضربات الخاصة:** كرات طاقة، شظايا متفرقة، موجة أرضية، أشعة مدمرة، اندفاع متعدد الضربات، صعود مضاد للجو، انفجار دائري، انتقال خلف الخصم، فخ أرضي (عمود نار، صاعقة، رمح جليد، حفرة ظلام، إعصار)، مطر طاقة، انقضاض جوي.
@@ -159,7 +159,7 @@ docs/screenshots/       لقطات من اللعبة
 ## English summary
 **Anime Battle: Power of Legends**, developed by **Abu3bood**, is a complete 2.5D anime fighting game written in plain HTML5, CSS3 and JavaScript on Phaser 3.90.
 All art, sound effects and music are original and generated in code. It includes:
-- 8 fighters, each with 5 specials, a cinematic ultimate, 2 transformations and 3 costumes.
+- 9 fighters, each with 5 specials, a cinematic ultimate, 2 transformations and 3 costumes.
 - 8 animated arenas.
 - 6 modes: Story, VS CPU, local 2P, Tournament, Survival and Training, with 4 AI difficulties.
 - Beam clashes, counters, dodges, flight and teleports.

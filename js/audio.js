@@ -182,6 +182,11 @@
         [880, 1320, 1760].forEach(function (f, k) { A.tone({ type: 'sine', f0: f, dur: 0.5, vol: 0.12, delay: k * 0.03, verb: true }); });
         this.noise({ filter: 'highpass', f0: 5000, dur: 0.2, vol: 0.15 });
         break;
+      case 'water':
+        this.noise({ filter: 'bandpass', f0: 1800, f1: 400, dur: 0.4 * v, vol: 0.4, q: 3 });
+        for (var w = 0; w < 4; w++) this.tone({ type: 'sine', f0: 500 + w * 180, f1: 1400 + w * 200, dur: 0.08, vol: 0.12, delay: w * 0.05 });
+        this.tone({ type: 'sine', f0: 180, f1: 90, dur: 0.35, vol: 0.2 });
+        break;
       case 'cosmic':
         this.tone({ type: 'sine', f0: 600, f1: 1400, dur: 0.45, vol: 0.2, vib: 30, vibAmt: 60, verb: true });
         this.tone({ type: 'triangle', f0: 2400, f1: 3600, dur: 0.3, vol: 0.08, verb: true });
@@ -287,7 +292,7 @@
     var ctx = this.ctx, t = ctx.currentTime;
     var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(kind === 'charge' ? 0.18 : 0.28, t + 0.15);
     var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = kind === 'charge' ? 500 : 1100;
-    var base = { fire: 82, lightning: 110, dark: 55, ice: 147, dragon: 65, wind: 98, light: 131, cosmic: 73 }[elem || 'fire'] || 80;
+    var base = { fire: 82, lightning: 110, dark: 55, ice: 147, dragon: 65, wind: 98, light: 131, cosmic: 73, water: 92 }[elem || 'fire'] || 80;
     var o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
     o1.type = 'sawtooth'; o2.type = 'sawtooth';
     o1.frequency.value = base; o2.frequency.value = base * 1.012;

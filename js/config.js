@@ -19,7 +19,8 @@ window.AB = window.AB || {};
     dragon:    { color: 0x34f5a0, light: 0xd2ffe8, dark: 0x0b6a46 },
     wind:      { color: 0xa8ffe0, light: 0xffffff, dark: 0x2a9c84 },
     light:     { color: 0xfff0a0, light: 0xffffff, dark: 0xc8981e },
-    cosmic:    { color: 0xff5ef0, light: 0xffd6fb, dark: 0x5a18b0 }
+    cosmic:    { color: 0xff5ef0, light: 0xffd6fb, dark: 0x5a18b0 },
+    water:     { color: 0x2fa8ff, light: 0xd2f4ff, dark: 0x0a3a8a }
   };
 
   // Difficulty profiles for the AI (index 0..3)
@@ -201,6 +202,27 @@ window.AB = window.AB || {};
       ],
       ult: { type: 'nova', name: { ar: 'الانفجار العظيم', en: 'Big Bang' }, dmg: 330 }
     }
+    ,{
+      id: 'rahaf', elem: 'water', hair: 'twin', extra: 'skirt',
+      name: { ar: 'رهف', en: 'Rahaf' }, title: { ar: 'قوة الماء', en: 'Power of Water' },
+      bio: { ar: 'فتاة هادئة كالبحر وقوية كأمواجه، تحمي أصدقاءها بقوة المحيط.', en: 'Calm as the sea and strong as its waves, she protects her friends with the power of the ocean.' },
+      stats: { power: 0.98, speed: 1.14, defense: 1.0, ki: 1.12 },
+      palettes: [
+        { skin: 0xfadcc8, hair: 0x1e2a6a, hair2: 0x3a7ad0, top: 0x1fa3c8, top2: 0x0f5f80, pants: 0xf4f4ff, belt: 0xffffff, boots: 0x1a5a9a, glove: 0xffffff, eye: 0x40d0ff, trim: 0xffffff, skirt: 0x1a5a9a, skirt2: 0x0c3a6a },
+        { skin: 0xfadcc8, hair: 0x6a3a20, hair2: 0xb07040, top: 0xffffff, top2: 0xc8d8e8, pants: 0x1fa3c8, belt: 0x1fa3c8, boots: 0xffffff, glove: 0x1fa3c8, eye: 0x1fa3c8, trim: 0x1fa3c8, skirt: 0x1fa3c8, skirt2: 0x0f5f80 },
+        { skin: 0xc89478, hair: 0x101018, hair2: 0x3a3a5a, top: 0x7a3ad0, top2: 0x4a1a90, pants: 0x101018, belt: 0x7fe8ff, boots: 0x101018, glove: 0x7fe8ff, eye: 0x7fe8ff, trim: 0x7fe8ff, skirt: 0x101018, skirt2: 0x05050a }
+      ],
+      tHair: [0x7fe8ff, 0xffffff],
+      tNames: [{ ar: 'روح المحيط', en: 'Ocean Spirit' }, { ar: 'ملكة البحار', en: 'Queen of the Seas' }],
+      specials: [
+        { type: 'ball',   name: { ar: 'كرة الماء', en: 'Water Orb' },          cost: 11, dmg: 62, speed: 820, size: 22 },
+        { type: 'wave',   name: { ar: 'موجة المد', en: 'Tidal Wave' },          cost: 14, dmg: 78 },
+        { type: 'trap',   name: { ar: 'النافورة', en: 'Geyser' },               cost: 18, dmg: 90 },
+        { type: 'rising', name: { ar: 'الدوامة الصاعدة', en: 'Rising Whirlpool' }, cost: 15, dmg: 80 },
+        { type: 'beam',   name: { ar: 'شعاع المحيط', en: 'Ocean Beam' },        cost: 30, dmg: 155 }
+      ],
+      ult: { type: 'storm', name: { ar: 'الطوفان العظيم', en: 'Great Flood' }, dmg: 290 }
+    }
   ];
   AB.CHAR = {};
   AB.CHARS.forEach(function (c) { AB.CHAR[c.id] = c; });
@@ -228,7 +250,7 @@ window.AB = window.AB || {};
   AB.STAGES.forEach(function (s) { AB.STAGE[s.id] = s; });
 
   // ---------- Unlocks ----------
-  AB.START_CHARS = ['akira', 'raiden', 'zero', 'sora'];
+  AB.START_CHARS = ['akira', 'raiden', 'zero', 'sora', 'rahaf'];
   AB.START_STAGES = ['city', 'temple', 'ice', 'forest'];
   AB.CHAR_PRICE = { kairo: 800, ryu: 900, luna: 1000, omega: 1500 };
   AB.STAGE_PRICE = 500;

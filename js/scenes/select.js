@@ -1,6 +1,7 @@
 /* Character select (1P / 2P / opponent pick) and Stage select */
 (function (AB) {
   var W = AB.W, H = AB.H;
+  var COLS = 5;
   var STAT_COLS = { power: 0xff6a5a, speed: 0x66e0ff, defense: 0x9affd0, ki: 0xffd23a };
 
   class SelectScene extends Phaser.Scene {
@@ -19,8 +20,8 @@
       this.cards = [];
       var cw = 118, ch = 122;
       AB.CHARS.forEach(function (c, i) {
-        var col = i % 4, row = Math.floor(i / 4);
-        var x = W / 2 + (col - 1.5) * 132, y = 196 + row * 134;
+        var col = i % COLS, row = Math.floor(i / COLS);
+        var x = W / 2 + (col - (COLS - 1) / 2) * 128, y = 196 + row * 134;
         var g = s.add.graphics().setDepth(10);
         var unlocked = AB.Save.isCharUnlocked(c.id);
         g.fillStyle(unlocked ? AB.col.darken(AB.ELEMENTS[c.elem].dark, 0.7) : 0x101018, 1);
@@ -105,9 +106,11 @@
     }
     move(p, dx, dy) {
       var cur = (this.data2.pickOpp && this.phase === 1) ? this.oppIdx : p.idx;
-      var col = cur % 4, row = Math.floor(cur / 4);
-      col = (col + dx + 4) % 4; row = (row + dy + 2) % 2;
-      var n = row * 4 + col;
+      var N = AB.CHARS.length, rows = Math.ceil(N / COLS);
+      var col = cur % COLS, row = Math.floor(cur / COLS);
+      col = (col + dx + COLS) % COLS; row = (row + dy + rows) % rows;
+      var n = row * COLS + col;
+      if (n >= N) n = dx ? (dx > 0 ? row * COLS : N - 1) : N - 1;
       if (this.data2.pickOpp && this.phase === 1) this.oppIdx = n;
       else { p.idx = n; p.costume = AB.Save.char(AB.CHARS[n].id).costume; }
       AB.Audio.play('menu_move'); this.refresh();
@@ -127,7 +130,7 @@
       p.done = true; AB.Audio.play('menu_select');
       var c = AB.CHARS[p.idx];
       this.fxBurst(p.side === 0 ? 170 : W - 170, c);
-      if (d.pickOpp) { this.phase = 1; this.oppIdx = (p.idx + 1) % 8; this.refresh(); return; }
+      if (d.pickOpp) { this.phase = 1; this.oppIdx = (p.idx + 1) % AB.CHARS.length; this.refresh(); return; }
       if (this.P.every(function (q) { return q.done; })) this.finish();
       this.refresh();
     }
