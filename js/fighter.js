@@ -100,6 +100,7 @@
 
     var dir = (I.right ? 1 : 0) - (I.left ? 1 : 0);
     var fwd = dir * this.facing;
+    this.upT = I.up ? (this.upT || 0) + dt : 0;
 
     if (this.isNeutral()) {
       this.faceOpp();
@@ -121,7 +122,7 @@
         if (dir) this.vx += (dir * 330 * this.spd() - this.vx) * Math.min(1, 6 * dt);
         break;
       case 'fly':
-        var vyT = (I.up ? -1 : 0) + (I.down ? 1 : 0);
+        var vyT = I.up ? -1 : (I.down ? 1.5 : 0.7); // release Up = glide down and land
         this.vx += (dir * 430 * this.spd() - this.vx) * Math.min(1, 7 * dt);
         this.vy += (vyT * 380 * this.spd() + Math.sin(this.time * 3) * 20 - this.vy) * Math.min(1, 7 * dt);
         if (!this.infKi) this.ki -= 4.5 * dt;
@@ -221,11 +222,11 @@
     if (I.charge && this.onGround) { this.setState('charge'); AB.Audio.startLoop(this.loopKey, 'charge', this.elem); return true; }
     if (this.onGround && P.up) { this.jump(dir); return true; }
     if (!this.onGround && this.state === 'air') {
-      if (P.up && this.airJumps > 0) {
+      if (P.up && this.airJumps > 0 && this.stateT > 0.12) {
         this.airJumps--; this.vy = -860; this.vx = dir * 330 * this.spd();
         AB.Audio.play('jump'); this.s.fx.ring(this.x, this.y, this.auraColor(), 0.5, 220); return true;
       }
-      if (I.up && this.airJumps === 0 && this.vy > -260 && this.ki > 4) { this.setState('fly'); AB.Audio.play('whoosh'); return true; }
+      if (I.up && this.upT > 0.35 && this.airJumps === 0 && this.vy > -260 && this.ki > 4) { this.setState('fly'); AB.Audio.play('whoosh'); return true; }
     }
     return false;
   };

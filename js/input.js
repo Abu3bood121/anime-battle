@@ -183,7 +183,8 @@
     var sx = this.stick.x, sy = this.stick.y;
     if (sx < -26) out.left = true;
     if (sx > 26) out.right = true;
-    if (sy < -34) out.up = true;
+    this.upOn = this.upOn ? sy < -20 : sy < -46;
+    if (this.upOn) out.up = true;
     if (sy > 34) out.down = true;
     for (var i = 0; i < this.buttons.length; i++) {
       var b = this.buttons[i], on = false;
