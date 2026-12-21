@@ -307,7 +307,7 @@
     L.push(AB.t('transformation') + ': ' + AB.tr(ch.tNames[0]) + '  →  ' + AB.tr(ch.tNames[1]) + (ar ? ' (المستوى 5)' : ' (Lv 5)'));
     L.push('');
     var k = AB.Save.data.settings.keys.p1, n = AB.keyName;
-    L.push((ar ? 'المفاتيح: ' : 'Keys: ') + n(k.left) + n(k.right) + n(k.up) + n(k.down) + ' • ' + AB.t('a_punch') + ' ' + n(k.punch) + ' • ' + AB.t('a_kick') + ' ' + n(k.kick) + ' • ' + AB.t('a_special') + ' ' + n(k.special) +
+    L.push((ar ? 'المفاتيح: ' : 'Keys: ') + n(k.left) + n(k.right) + n(k.up) + n(k.down) + (ar ? ' أو الأسهم' : ' or arrows') + ' • ' + AB.t('a_punch') + ' ' + n(k.punch) + ' • ' + AB.t('a_kick') + ' ' + n(k.kick) + ' • ' + AB.t('a_special') + ' ' + n(k.special) +
       ' • ' + AB.t('a_block') + ' ' + n(k.block) + ' • ' + AB.t('a_dash') + ' ' + n(k.dash) + ' • ' + AB.t('a_charge') + ' ' + n(k.charge) + ' • ' + AB.t('a_transform') + ' ' + n(k.transform) + ' • ' + AB.t('a_ultimate') + ' ' + n(k.ultimate));
     return L.join('\n');
   };

@@ -28,6 +28,7 @@
         tier2: p2human ? AB.Save.tier2(F.p2.char) : (diff2 >= 2 || !!F.p2.boss)
       });
       this.f1.human = !AB.autoTest; this.f2.human = p2human;
+      if (!p2human) c1.arrows = true;
       this.f1.opp = this.f2; this.f2.opp = this.f1;
       [c1, c2].forEach(function (c, i) { if (c instanceof AB.AIController) { c.me = i ? s.f2 : s.f1; c.opp = i ? s.f1 : s.f2; } });
       if (this.training) { this.f1.infKi = true; }

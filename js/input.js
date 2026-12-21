@@ -74,6 +74,8 @@
   HumanController.prototype.update = function () {
     var h = blank();
     readKeyboard(h, this.player);
+    // single-player on a computer: arrow keys also move player 1
+    if (this.arrows) { if (K(37)) h.left = true; if (K(39)) h.right = true; if (K(38)) h.up = true; if (K(40)) h.down = true; }
     readPad(h, this.padIndex);
     if (this.touch) this.touch.read(h);
     this.held = h;
