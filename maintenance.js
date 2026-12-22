@@ -2,8 +2,8 @@
    لإيقاف اللعبة مؤقتاً: غيّر false إلى true واحفظ.
    لإعادة تشغيلها: أرجعها false.
    (للمطور فقط: أضف ?dev إلى الرابط لتجربة اللعبة أثناء الصيانة) */
-window.AB_MAINTENANCE = false;
-//window.AB_MAINTENANCE = true;
+//window.AB_MAINTENANCE = false;
+window.AB_MAINTENANCE = true;
 
 // الرسالة التي تظهر للزوار — يمكنك تعديلها
 window.AB_MAINTENANCE_MSG = {
